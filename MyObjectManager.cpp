@@ -13,7 +13,6 @@ void MyObjectManager::addAndTrack(QObject* obj) {
     m_list2.append(obj);
 
     connect(obj, &QObject::destroyed, this, [this]() {
-        // m_list2.removeAll(obj);
         m_list2.removeAll(nullptr);
         emit trackedObjectsChanged();
     });
