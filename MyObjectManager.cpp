@@ -12,8 +12,9 @@ void MyObjectManager::addAndTrack(QObject* obj) {
     m_list1.append(obj);
     m_list2.append(obj);
 
-    connect(obj, &QObject::destroyed, this, [this, obj]() {
-        m_list2.removeAll(obj);
+    connect(obj, &QObject::destroyed, this, [this]() {
+        // m_list2.removeAll(obj);
+        m_list2.removeAll(nullptr);
         emit trackedObjectsChanged();
     });
 
@@ -52,12 +53,14 @@ void MyObjectManager::changeNameInList1(int index, const QString& newName) {
 
 void MyObjectManager::printStatus() {
     qDebug() << "--- Current Status ---";
-
+    qDebug() << "List1 Count: " << m_list1.size();
     for(int i = 0; i < m_list1.size(); ++i) {
         qDebug() << "  L1 Index" << i
                  << "Address:" << m_list1[i]
                  << "Name:" << m_list1[i]->objectName();
     }
+
+    qDebug() << "List2 Count: " << m_list2.size();
 
     for(int i = 0; i < m_list2.size(); ++i) {
         if (!m_list2[i].isNull()) {
