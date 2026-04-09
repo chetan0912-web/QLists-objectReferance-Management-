@@ -1,0 +1,5 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/">
+<file alias="main.qml">/Users/nandu/qt_introduction/Qml/OBjectListModification/main.qml</file>
+</qresource>
+</RCC>
